@@ -86,6 +86,7 @@ class CameraGroup:
         logger.info(f"Starting camera group ID: {self.id} with cameras: {list(self.configs.keys())}")
         self.cameras.start()
         logger.debug(f"Awaiting extracted configs so we can create shared memory...")
+        logger.info("CNXR: "+str(type(self.configs)))
         extracted_configs: CameraConfigs =await await_extracted_configs(ipc=self.ipc, requested_configs=self.configs)
         self.shm = CameraGroupSharedMemory.create(camera_configs=extracted_configs,
                                                   timebase_mapping=self.ipc.timebase_mapping,
@@ -215,17 +216,41 @@ class CameraGroup:
 async def await_extracted_configs(ipc: CameraGroupIPC, requested_configs: CameraConfigs) -> CameraConfigs:
     updated_configs: dict[CameraIdString, CameraConfig | None] = {camera_id: None for camera_id in
                                                                   requested_configs.keys()}
+    logger.info("CNXR: nearing crash")
+    # for key in requested_configs.keys():
+    #     logger.info("CNXR: key: "+ key)
+    #     logger.info("CNXR: value: " +str(type(requested_configs[key])))
+    #     logger.info("CNXR: Type is Camera Config: "+ str(isinstance(requested_configs[key],CameraConfig)))
+    # ii = 0
+    # for config in updated_configs.values():
+    #     logger.info("config type is Camera Config: "+str(isinstance(config,CameraConfig)) + " " + str(ii))
+    #     ii = ii +1
+
     while any([not isinstance(config, CameraConfig) for config in updated_configs.values()]) and ipc.should_continue:
+        logger.info("CNXR: while loop")
+
         if not ipc.extracted_config_subscription.empty():
+            logger.info("CNXR: nonempty message")
+           
             extracted_config_message = ipc.extracted_config_subscription.get()
             if not isinstance(extracted_config_message, DeviceExtractedConfigMessage):
+                logger.info("CNXR: Raising Error")
+
                 raise RuntimeError(f"Received unexpected message type: {type(extracted_config_message)}")
             else:
+                logger.info("CNXR: config did not have error!:" )
                 updated_configs[
                     extracted_config_message.extracted_config.camera_id] = extracted_config_message.extracted_config
+        else:
+            logger.info("CNXR: NO MESSAGE FOUND")
+        
         await await_100ms()
     if not ipc.should_continue:
+        logger.info("CNXR: ipc should not continue")
+
         validate_camera_configs(updated_configs)
+
+    logger.info("CNXR: before return")
 
     return updated_configs
 

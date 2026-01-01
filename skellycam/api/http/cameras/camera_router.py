@@ -80,6 +80,7 @@ async def camera_group_apply_post_endpoint(
     try:
         raw_body = await request.body()
         logger.info(f"Request to {request.url}: {raw_body.decode('utf-8')}")
+        logger.info(f"I'm in now mwahaha")
 
         configs = request_body.camera_configs
         camera_group = await get_or_create_camera_group_manager(app=request.app).create_or_update_camera_group(camera_configs=configs)

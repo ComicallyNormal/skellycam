@@ -27,7 +27,9 @@ def setup_opencv_camera_loop(camera_shm: CameraSharedMemoryRingBuffer | None,
     CameraSharedMemoryRingBuffer, CameraConfig, cv2.VideoCapture, np.recarray]:
     # Create cv2.VideoCapture object
     try:
+        logger.info("CNXR: pre opening camera")
         cv2_video_capture, config = create_cv2_video_capture(config)
+        logger.info("CNXR: post opening camera")
 
         ipc.pubsub.topics[TopicTypes.EXTRACTED_CONFIG].publish(DeviceExtractedConfigMessage(extracted_config=config))
         logger.debug(f"Camera {config.camera_id} connected, awaiting shm message...")

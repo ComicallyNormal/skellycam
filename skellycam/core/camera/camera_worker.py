@@ -66,6 +66,7 @@ class CameraWorker:
                    )
 
     def start(self):
+        logger.info("CNXR camera_worker.start()")
         self.worker.start()
 
     def is_alive(self) -> bool:

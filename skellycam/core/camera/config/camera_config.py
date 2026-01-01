@@ -411,6 +411,7 @@ class CameraConfig(BaseModel):
             out_str += f"\t\t{key} ({type(value).__name__}): {value} \n"
         out_str += "\tCOMPUTED:\n"
         out_str += f"\t\taspect_ratio(w/h): {self.aspect_ratio:.3f}\n"
+        out_str += f"\t\texposure: {self.exposure}\n"
         out_str += f"\t\torientation: {self.orientation}\n"
         out_str += f"\t\timage_shape: {self.image_shape}\n"
         out_str += f"\t\timage_size: {self.image_size_bytes / 1024:.3f}KB\n"

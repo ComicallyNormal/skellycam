@@ -20,7 +20,16 @@ logger = logging.getLogger(__name__)
 
 
 def create_cv2_video_capture(config: CameraConfig, retry_count: int = 5) -> tuple[cv2.VideoCapture, CameraConfig]:
+    logger.info("CNXR: creating video capture backend")
     cap_backend = determine_opencv_camera_backend()
+    logger.info("CNXR: Post determine")
+    
+    logger.info("CNXR: File Info:")
+    logger.info(cv2.__file__)
+    logger.info(cv2.getBuildInformation())
+    logger.info("CNXR: End of File Info")
+    
+
     attempts = -1
     capture: cv2.VideoCapture | None = None
     while attempts < retry_count and capture is None:
@@ -46,8 +55,10 @@ def create_cv2_video_capture(config: CameraConfig, retry_count: int = 5) -> tupl
                 capture = None
                 continue
             raise FailedToReadFrameFromCameraException()
+    #logger.info("CNXR:  was successful?" + str(capture.IsOpened()))
     if not isinstance(capture, cv2.VideoCapture) or not capture.isOpened():
         raise FailedToOpenCameraException(f"Failed to open camera {config.camera_index} after {retry_count} attempts.")
+    logger.info("CNXR: pre camera config apply")
     extracted_config = apply_camera_configuration(cv2_vid_capture=capture,
                                                   prior_config=None,
                                                   config=config)
