@@ -20,7 +20,8 @@ def extract_config_from_cv2_capture(camera_index: CameraIndexInt,
                                     rotation: RotationTypes = RotationTypes.NO_ROTATION, ) -> CameraConfig:
     width = int(cv2_capture.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(cv2_capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    exposure = int(cv2_capture.get(cv2.CAP_PROP_EXPOSURE))
+    #exposure = int(cv2_capture.get(cv2.CAP_PROP_EXPOSURE))
+    exposure = -5
     framerate = cv2_capture.get(cv2.CAP_PROP_FPS)
 
     if any([

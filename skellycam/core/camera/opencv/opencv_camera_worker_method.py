@@ -23,15 +23,17 @@ def opencv_camera_worker_method(camera_id: CameraIdString,
                                 recording_info_subscription: TopicSubscriptionQueue,
                                 camera_worker_strategy: WorkerStrategy,
                                 ):
+    logger.info("CNXR: opencv_camera_worker_method")
     # Configure logging in the child process
     if camera_worker_strategy == WorkerStrategy.PROCESS:
         # Configure logging if multiprocessing (i.e. if there is a parent process)
         from skellycam.system.logging_configuration.configure_logging import configure_logging
         from skellycam import LOG_LEVEL
         configure_logging(LOG_LEVEL, ws_queue=ipc.pubsub.topics[TopicTypes.LOGS].publication)
-    logger.trace(f"Camera {camera_id} worker started")
+    logger.info(f"Camera {camera_id} worker started")
     self_status: CameraStatus = orchestrator.camera_statuses[camera_id]
     camera_shm: CameraSharedMemoryRingBuffer | None = None
+    logger.info("post shared memory pre camera loop")
 
     (camera_shm,
      config,
@@ -42,6 +44,7 @@ def opencv_camera_worker_method(camera_id: CameraIdString,
                                                  orchestrator=orchestrator,
                                                  self_status=self_status,
                                                  shm_subscription=shm_subscription)
+    logger.info("CNXR: opencv_camera_worker_method - pre camera grab loop try")
 
     try:
         logger.debug(f"Camera {config.camera_id} frame grab loop starting...")

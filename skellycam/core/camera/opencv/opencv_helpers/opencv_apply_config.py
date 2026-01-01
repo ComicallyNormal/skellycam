@@ -91,6 +91,9 @@ def apply_camera_configuration(cv2_vid_capture: cv2.VideoCapture,
 
 def find_recommended_exposure(cv2_vid_capture:cv2.VideoCapture) -> int:
     optimized_exposure = get_recommended_cv2_cap_exposure(cv2_vid_capture)
+    logger.info("CAP_PROP_AUTO_EXPOSURE")
     cv2_vid_capture.set(cv2.CAP_PROP_AUTO_EXPOSURE, MANUAL_EXPOSURE_SETTING)
+    logger.info("CAP_PROP_EXPOSURE")
     cv2_vid_capture.set(cv2.CAP_PROP_EXPOSURE, float(optimized_exposure))
+    logger.info("POST CAP_PROP_EXPOSURE")
     return optimized_exposure

@@ -110,3 +110,20 @@ This project is licensed under the APGL License - see the [LICENSE](LICENSE) fil
 If the AGPL does not work for your needs, we are happy to discuss terms to license this software to you with a different
 agreement at a price point that increases exponentially as you
 move [spiritually](https://www.gnu.org/philosophy/open-source-misses-the-point.en.html) away from the `AGPL`
+
+
+
+MAGIC INCANTATIONS:
+Start Skelly Cam. 
+Select cameras
+Set exposure to auto
+Connect.
+Wait for black screen.
+Disconnect camera icon (triple click)
+connect again and disconnect again until backend crash or preview
+If crash, restart backend and try again. 
+Preview should show. If it doesn't and its been a while and hanging at a high fps, try a reload. Do not reload
+too quickly after a connect or the backend will crash. 
+Once preview shows, reload
+press record
+

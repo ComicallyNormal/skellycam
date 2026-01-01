@@ -18,6 +18,7 @@ def check_for_new_config(current_config: CameraConfig,
                          ipc: CameraGroupIPC,
                          self_status: CameraStatus,
                          update_camera_settings_subscription) -> tuple[np.recarray, CameraConfig]:
+    # logger.info("CNXR: Starting Extracted config publish function")
     if not update_camera_settings_subscription.empty():
         logger.debug(
             f"Camera {frame_rec_array.frame_metadata.camera_config.camera_id[0]} received update_camera_settings_subscription message")
